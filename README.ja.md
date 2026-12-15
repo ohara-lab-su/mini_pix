@@ -17,6 +17,14 @@ v0.1.0 は、MiniPIX 実機を接続したサーバーと別マシンのクラ�
 - リモート VIEW
 - クライアント側 TIFF / PNG 保存
 
+## インストール
+
+```bash
+pip install mini-pix
+```
+
+[インストールと起動条件](https://ohara-lab-su.github.io/mini_pix/ja/manual/installation.html)
+
 ## アーキテクチャ
 
 `mini_pix` は、検出器を直接扱うローカル制御層と、gRPC を介したリモート制御層を分離しています。
@@ -187,6 +195,8 @@ dataset の dtype は取得した NumPy 配列の dtype を使用します。
 PIXet 自身のファイル保存機能を使用します。
 
 ## gRPC
+
+v0.1.6 では、画像の逐次転送に必要な `grpc-frame` の最低バージョンを 0.5.11 に設定しました。
 
 ### サーバー
 

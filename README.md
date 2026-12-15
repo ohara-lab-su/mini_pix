@@ -18,6 +18,14 @@ separate machine. The following operations were tested:
 - Remote VIEW
 - Client-side TIFF / PNG saving
 
+## Installation
+
+```bash
+pip install mini-pix
+```
+
+[Installation and runtime requirements](https://ohara-lab-su.github.io/mini_pix/en/manual/installation.html)
+
 ## Architecture
 
 `mini_pix` separates the local detector-control layer from the remote-control layer over gRPC.
@@ -197,6 +205,9 @@ The dataset uses the dtype of the acquired NumPy array.
 Uses PIXet's own file-saving functionality.
 
 ## gRPC
+
+Version 0.1.6 sets the minimum version of `grpc-frame` to 0.5.11 for image
+streaming.
 
 ### Server
 

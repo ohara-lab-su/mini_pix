@@ -1,5 +1,19 @@
 # CHANGELOG
 
+[![en](https://img.shields.io/badge/lang-en-red.svg)](CHANGELOG.md)
+[![ja](https://img.shields.io/badge/lang-ja-yellow.svg)](CHANGELOG.ja.md)
+
+[![GitHub](https://img.shields.io/badge/GitHub-ohara--lab--su%2Fmini_pix-181717?logo=github)](https://github.com/ohara-lab-su/mini_pix/)
+[![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Documentation-222222?logo=githubpages&logoColor=white)](https://ohara-lab-su.github.io/mini_pix/ja/)
+[![Ohara Lab](https://img.shields.io/badge/Ohara%20Lab-Home-4B5563?logo=homeassistant&logoColor=white)](https://ohara-lab-su.github.io/)
+
+## v0.1.6 - 2026-12-15
+
+### Fixed
+
+- `grpc-frame` の依存条件を `grpc-frame>=0.5.11` に修正しました。これにより
+  `stream_obj` 引数と画像転送用の `StreamCall` に未対応の旧版を除外しました。
+
 ## v0.1.1 - 2026-10-02
 
 ### Fixed
