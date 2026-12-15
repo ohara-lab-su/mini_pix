@@ -1,5 +1,5 @@
 xlogger-py
-grpc-frame
+grpc-frame>=0.5.11
 numpy
 tifffile
 h5py

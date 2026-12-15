@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "mini-pix"
 
-version = "0.1.5"
+version = "0.1.6"
 
 description = "Python control and gRPC device-server package for the MiniPIX two-dimensional detector."
 authors = [
@@ -19,7 +19,7 @@ dependencies = [
     #"x_logger",
     "xlogger-py",
     # "ese774_frame",
-    "grpc-frame",
+    "grpc-frame>=0.5.11",
     #
     "numpy",
     "tifffile",
@@ -28,7 +28,6 @@ dependencies = [
     "coloredlogs",
     "colorlog",
     #
-    #"grpc-frame==0.5.11",
     "pytest",
     "pytest-asyncio",
     #
