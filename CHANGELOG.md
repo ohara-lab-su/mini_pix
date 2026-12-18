@@ -7,6 +7,16 @@
 [![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Documentation-222222?logo=githubpages&logoColor=white)](https://ohara-lab-su.github.io/mini_pix/en/)
 [![Ohara Lab](https://img.shields.io/badge/Ohara%20Lab-Home-4B5563?logo=homeassistant&logoColor=white)](https://ohara-lab-su.github.io/index.en.html)
 
+## v0.1.7 - 2026-12-18
+
+### Changed
+
+- Added `device-proxy-factory>=0.0.1` as a required dependency. Include it if
+  you manage dependencies separately. Existing `DeviceProxy` calls still work
+  the same way.
+- Removed `from __future__ import annotations` from the gRPC server and both
+  the synchronous and asynchronous clients.
+
 ## v0.1.6 - 2026-12-15
 
 ### Fixed

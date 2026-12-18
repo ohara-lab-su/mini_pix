@@ -7,6 +7,16 @@
 [![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Documentation-222222?logo=githubpages&logoColor=white)](https://ohara-lab-su.github.io/mini_pix/ja/)
 [![Ohara Lab](https://img.shields.io/badge/Ohara%20Lab-Home-4B5563?logo=homeassistant&logoColor=white)](https://ohara-lab-su.github.io/)
 
+## v0.1.7 - 2026-12-18
+
+### Changed
+
+- `device-proxy-factory>=0.0.1` を必須の依存パッケージに追加しました。
+  依存関係を個別に管理する場合は、このパッケージも含めてください。
+  既存の `DeviceProxy` の呼び出し方は変わりません。
+- gRPC サーバーと同期・非同期クライアントで、型注釈の遅延評価を指定する
+  `from __future__ import annotations` を削除しました。
+
 ## v0.1.6 - 2026-12-15
 
 ### Fixed

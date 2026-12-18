@@ -206,8 +206,8 @@ Uses PIXet's own file-saving functionality.
 
 ## gRPC
 
-Version 0.1.6 sets the minimum version of `grpc-frame` to 0.5.11 for image
-streaming.
+Version 0.1.7 installs `device-proxy-factory>=0.0.1` alongside
+`grpc-frame>=0.5.11`, which is required for image streaming.
 
 ### Server
 

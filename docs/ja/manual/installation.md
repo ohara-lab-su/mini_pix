@@ -7,12 +7,13 @@
 [![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Documentation-222222?logo=githubpages&logoColor=white)](https://ohara-lab-su.github.io/mini_pix/ja/)
 [![Ohara Lab](https://img.shields.io/badge/Ohara%20Lab-Home-4B5563?logo=homeassistant&logoColor=white)](https://ohara-lab-su.github.io/)
 
-`mini-pix` v0.1.6 の依存条件は `grpc-frame>=0.5.11` です。
+`mini-pix` v0.1.7 では `grpc-frame>=0.5.11` と
+`device-proxy-factory>=0.0.1` が必要です。
 
 サーバーは起動時に `create_grpc_server()` の `stream_obj` 引数で画像の転送処理を登録し、リモート VIEW は
 `StreamCall` で画像を受信します。どちらも 0.5.11 で追加されました。
 
-依存関係を別途固定している場合は、サーバーとクライアントの両方でこの条件を満たしてください。
+依存関係を別途固定している場合は、サーバー側とクライアント側でそれぞれ上記の条件を満たしてください。
 
 MiniPIX-D08-W0313をUSBで接続する。センサー表面に触れず、保護カバーの取り扱いには注意する。メーカーのQuick Start Guideでは、Windows用ドライバーの `Drivers/setup.exe`、macOS用 `Drivers/D2xxHelper_v2.0.0.pkg`、Windows用PIXet Proの `Pixet/Windows/setup.exe` が配布媒体の例として示されている。これらは**当該ガイド作成時点の配布物名**であり、現在の配布物と同一とは限らない。
 
