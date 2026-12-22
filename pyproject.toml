@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "mini-pix"
 
-version = "0.1.7"
+version = "0.1.8"
 
 description = "Python control and gRPC device-server package for the MiniPIX two-dimensional detector."
 authors = [
@@ -16,6 +16,8 @@ requires-python = ">=3.7"
 #requires-python = ">=3.8"
 #requires-python = ">=3.11"
 dependencies = [
+    # modified by K.NAKADA (kengo.nakada@gmail.com,kengo.nakada@mat.shimane-u.ac.jp)
+    "importlib-metadata>=4.0; python_version < '3.8'",
     #"x_logger",
     "xlogger-py",
     # "ese774_frame",
