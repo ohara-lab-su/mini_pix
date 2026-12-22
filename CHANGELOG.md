@@ -7,6 +7,17 @@
 [![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Documentation-222222?logo=githubpages&logoColor=white)](https://ohara-lab-su.github.io/mini_pix/en/)
 [![Ohara Lab](https://img.shields.io/badge/Ohara%20Lab-Home-4B5563?logo=homeassistant&logoColor=white)](https://ohara-lab-su.github.io/index.en.html)
 
+## v0.1.8 (2026-12-22)
+
+- Exposed the installed distribution version through the package
+  `__version__` and `version.py`'s `version()`. Manage the version in
+  pyproject.toml.
+  <!-- modified by Kengo NAKADA (kengo.nakada@gmail.com) -->
+
+- Added a type update entry point for the shared Factory using the existing
+  device registration. Run `install-pyi.py` as a module or directly.
+  <!-- modified by Kengo NAKADA (kengo.nakada@gmail.com) -->
+
 ## v0.1.7 - 2026-12-18
 
 ### Changed
