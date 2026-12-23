@@ -1,5 +1,7 @@
 # mini_pix
 
+<!-- modified by K.NAKADA (kengo.nakada@gmail.com,kengo.nakada@mat.shimane-u.ac.jp) -->
+
 [![en](https://img.shields.io/badge/lang-en-red.svg)](https://github.com/ohara-lab-su/mini_pix/blob/main/README.md)
 [![ja](https://img.shields.io/badge/lang-ja-yellow.svg)](https://github.com/ohara-lab-su/mini_pix/blob/main/README.ja.md)
 
@@ -52,38 +54,7 @@ MiniPIX / Timepix
 時にサーバー実装を読み込まず、 `pixet_grpc_server` または `pixet_server` が必要になった時だけサーバー実装を遅延 import
 します。
 
-## v0.1.0 に至るまでの経緯
-
-v0.1.0 は、従来の v0.0.x 系をそのまま拡張した版ではありません。
-
-v0.0.4 までに DeviceProxy、Frames、Integral、gRPC client などは実装され、次版を v0.0.5
-とする想定で開発を進めていました。しかし、それまでの確認にはX線を入れない試験が含まれており、通信や API
-呼び出しが完了することと、検出器として正しい画像が得られることを十分に分離して検証できていませんでした。
-
-その後、実際にX線を入れて PIXet Pro GUI と Python API の取得画像を比較したところ、Python 側が公式 GUI
-の挙動を再現していないことが判明しました。このため旧実装へ修正を積み重ねず、PIXet Python API
-の最小ローカルコードまで戻り、実機制御を段階的に再構築しました。
-
-再設計の順序は、PIXet Pro GUI での基準動作確認、最小 API コード、calibration / device configuration、raw frame、GUI 表示、複数
-frame、class 化、callback、保存、Integral、`MiniPixCtrl` への統合、最後に gRPC / remote VIEW、です。この再構築後の実装を v0.1.0
-とし、以後の基準版とします。
-
-### 再設計時のローカル検証コード
-
-- `01a.py`: PIXet core 起動、実機認識、mode / threshold、`doSimpleAcquisition()` の基本動作を最小構成で確認。
-- `01b_tiff.py`: GUI の基準条件に合わせ、`PX_FTYPE_NONE` から `frame.data()` を直接取得し raw TIFF として保存。SDK の画像出力と
-  raw detector data を分離して確認。
-- `01b_gui_memory.py`: memory frame を直接表示。raw data と表示処理を分離し、PIXet GUI と上下方向を合わせる処理、Auto /
-  Manual range、Nearest / Smooth を検証。
-- `01c_gui_memory.py`: device 初期化、設定、1 frame 取得を GUI から関数として分離。
-- `01d_gui_function.py`: 複数 frame の一括取得と、測定終了後の全 frame 取得を関数として整理。
-- `01e_gui_class.py`: PIXet / MiniPIX の初期化、設定、測定、終了処理を GUI 非依存 class にまとめ、制御層と表示層を分離。
-- `01f_gui_callback.py`: `PX_EVENT_ACQ_FINISHED` を使い、Frames 測定中に各 frame を callback で取得。callback
-  なしの測定終了後取得も維持。
-- `01g_gui_save_intAcq.py`: TIFF / HDF5 / PIXet native、Stop / state、Integral を追加。Integral は
-  `doSimpleIntegralAcquisition()` を使用し、Python 側では積算しない方式を確立。
-
-この系列は別実装ではなく、現在の `pixet_ctrl.py`、`view_local.py`、`view_client.py` に至る実機検証・再設計の過程です。
+[変更履歴](CHANGELOG.ja.md)
 
 ## 主なモジュール
 

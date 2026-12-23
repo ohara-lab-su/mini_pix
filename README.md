@@ -1,5 +1,7 @@
 # mini_pix
 
+<!-- modified by K.NAKADA (kengo.nakada@gmail.com,kengo.nakada@mat.shimane-u.ac.jp) -->
+
 [![en](https://img.shields.io/badge/lang-en-red.svg)](https://github.com/ohara-lab-su/mini_pix/blob/main/README.md)
 [![ja](https://img.shields.io/badge/lang-ja-yellow.svg)](https://github.com/ohara-lab-su/mini_pix/blob/main/README.ja.md)
 
@@ -53,46 +55,7 @@ The client does not require the PIXet Python API or `pypixet`. When importing th
 does not load the server implementation. It imports that implementation lazily only when `pixet_grpc_server` or
 `pixet_server` is needed.
 
-## Development history leading to v0.1.0
-
-Version 0.1.0 is not simply an extension of the earlier v0.0.x series.
-
-By v0.0.4, DeviceProxy, Frames, Integral, and the gRPC client had been implemented, and development was proceeding
-toward an anticipated v0.0.5 release. However, some of the earlier tests had been performed without X-ray irradiation.
-Consequently, successful communication and API calls had not been sufficiently distinguished from acquisition of
-physically correct detector images.
-
-Subsequent measurements under X-ray irradiation, comparing images from the PIXet Pro GUI with those from the Python API,
-revealed that the Python implementation did not reproduce the behavior of the official GUI. Rather than layering fixes
-onto the old implementation, development returned to minimal local code using the PIXet Python API and progressively
-rebuilt physical detector control.
-
-The redesign proceeded in this order: baseline verification with the PIXet Pro GUI; minimal API code; calibration /
-device configuration; raw frames; GUI display; multiple frames; class-based implementation; callbacks; saving; Integral
-acquisition; integration into `MiniPixCtrl`; and finally gRPC / remote VIEW. The resulting implementation became v0.1.0
-and serves as the baseline for subsequent releases.
-
-### Local validation code used during the redesign
-
-- `01a.py`: Verified PIXet core startup, physical-device detection, mode / threshold settings, and basic
-  `doSimpleAcquisition()` behavior in a minimal configuration.
-- `01b_tiff.py`: Matched the GUI baseline conditions, obtained `frame.data()` directly with `PX_FTYPE_NONE`, and saved
-  raw TIFF files. This distinguished SDK image output from raw detector data.
-- `01b_gui_memory.py`: Displayed memory frames directly. Separated raw data from display processing and verified
-  vertical orientation matching the PIXet GUI, Auto / Manual range, and Nearest / Smooth rendering.
-- `01c_gui_memory.py`: Separated device initialization, configuration, and single-frame acquisition into functions
-  independent of the GUI.
-- `01d_gui_function.py`: Organized batch acquisition of multiple frames and retrieval of all frames after acquisition
-  into functions.
-- `01e_gui_class.py`: Encapsulated PIXet / MiniPIX initialization, configuration, acquisition, and shutdown in a
-  GUI-independent class, separating control and display layers.
-- `01f_gui_callback.py`: Used `PX_EVENT_ACQ_FINISHED` to retrieve each frame via callback during Frames acquisition,
-  while retaining post-acquisition retrieval without callbacks.
-- `01g_gui_save_intAcq.py`: Added TIFF / HDF5 / PIXet native saving, Stop / state, and Integral acquisition. Established
-  use of `doSimpleIntegralAcquisition()` for Integral acquisition rather than summing frames in Python.
-
-These files are not an independent implementation; they document the physical-device validation and redesign process
-that led to the current `pixet_ctrl.py`, `view_local.py`, and `view_client.py`.
+[Changelog](CHANGELOG.md)
 
 ## Main modules
 
