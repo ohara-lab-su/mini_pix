@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "mini-pix"
 
-version = "0.1.9"
+version = "0.1.10"
 
 description = "Python control and gRPC device-server package for the MiniPIX two-dimensional detector."
 authors = [

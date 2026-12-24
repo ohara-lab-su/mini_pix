@@ -671,3 +671,7 @@ site.addsitedir(pixet_dir)  # .pyd を import 可能にする
 
 import pypixet
 ```
+
+## 作者
+
+K.NAKADA (kengo.nakada@gmail.com,kengo.nakada@mat.shimane-u.ac.jp)
