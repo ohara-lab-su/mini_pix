@@ -680,3 +680,7 @@ site.addsitedir(pixet_dir)  # Make .pyd files importable.
 
 import pypixet
 ```
+
+## Author
+
+K.NAKADA (kengo.nakada@gmail.com,kengo.nakada@mat.shimane-u.ac.jp)
