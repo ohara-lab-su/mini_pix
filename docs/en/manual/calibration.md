@@ -1,6 +1,6 @@
 # D08-W0313 individual calibration
 
-<a href="https://ohara-lab-su.github.io/mini_pix/jp/manual/calibration.html">日本語</a>
+<a href="https://ohara-lab-su.github.io/mini_pix/ja/manual/calibration.html">日本語</a>
 
 This page records the **individual** D08-W0313 calibration protocol dated 2025-02-11. Never reuse these factory calibration values for another detector. The listed PIXet version, **1.7.8.936**, is the calibration-time version and may differ from the runtime SDK.
 

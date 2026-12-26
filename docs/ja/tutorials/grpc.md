@@ -16,4 +16,11 @@
 
 `acquire_frames()` と `acquire_integral()` は共通の `acquire()` を呼び出します。測定結果の辞書には `frames`、`frame_count`、`saved_file` などが含まれます。`set_mode_all()` でToT測定を指定する値は `"Energy"` です。
 
-通信サーバーとクライアントの実装ソースがこの資料には含まれないため、具体的な接続コードやクライアントクラス名は検証済みの実行例として掲載しません。
+`mini_pix.server_grpc` を読み込むと、`register_device_proxy()` が `mini_pix` を登録します。
+別名は `pixet`、`MiniPix`、`MiniPixCtrl`、`pixet_grpc` です。
+既定の同期クライアントは `SyncPixetGrpcClient` です。`async_mode=True` で
+`AsyncPixetGrpcClient` を選択し、非同期メソッドの結果を `await` で受け取ります。
+
+`acquire_frames()` と `acquire_integral()` は、クライアント側で既定の `save_local=True` なら結果を保存します。
+戻り値は既定では `result["rc"]` です。結果の辞書を受け取るには `return_data=True`、
+クライアントで保存しない場合は `save_local=False` を指定します。

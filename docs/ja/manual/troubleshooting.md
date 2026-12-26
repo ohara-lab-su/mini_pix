@@ -22,4 +22,4 @@
 
 Counting、Energy/ToT、Time/ToAのモードとしきい値・校正を確認する。ToTを未校正のままエネルギー値として扱わない。
 
-出典：添付 `pixet_ctrl.py`、MiniPIX Datasheet、PIXet Pro User's Manual。
+出典：`pixet_ctrl.py`、MiniPIX Datasheet、PIXet Pro User's Manual。

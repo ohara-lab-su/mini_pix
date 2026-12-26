@@ -1,6 +1,6 @@
 # MiniPIX / PIXet 制御ドキュメント
 
-<a href="https://ohara-lab-su.github.io/mini_pix/en/tutorials/index.html">English</a> | <a href="https://ohara-lab-su.github.io/mini_pix/jp/tutorials/index.html">日本語</a>
+<a href="https://ohara-lab-su.github.io/mini_pix/en/tutorials/index.html">English</a> | <a href="https://ohara-lab-su.github.io/mini_pix/ja/tutorials/index.html">日本語</a>
 
 このドキュメントは `pixet_ctrl.py` の `MiniPixCtrl` を基準にした MiniPIX 制御 API の説明です。
 
@@ -26,4 +26,4 @@ grpc
 ・ `doSimpleAcquisition()` による通常フレーム取得  
 ・ PIXet 内部メモリに残ったフレームの dict 化  
 
-未実装のメソッドは API 一覧に明記しています。
+ローカル制御とgRPCクライアントの違いはAPI一覧で確認できます。

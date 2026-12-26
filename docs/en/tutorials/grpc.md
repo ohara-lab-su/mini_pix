@@ -1,6 +1,6 @@
 # Python API over gRPC
 
-<a href="https://ohara-lab-su.github.io/mini_pix/jp/tutorials/grpc.html">日本語</a>
+<a href="https://ohara-lab-su.github.io/mini_pix/ja/tutorials/grpc.html">日本語</a>
 
 `grpc_frame` transparently exposes local control methods; it does not introduce detector-specific operations. The authoritative detector API is `MiniPixCtrl`.
 
@@ -16,4 +16,12 @@
 
 Both acquisition wrappers delegate to `acquire()`. The returned dictionary includes `frames`, `frame_count`, and `saved_file`. Use `set_mode_all("Energy")` to select the ToT mode.
 
-The server and client implementation sources were not provided, so this page does not present unverified connection code or client class names as executable examples.
+Importing `mini_pix.server_grpc` registers `mini_pix` with `register_device_proxy()`.
+Aliases are `pixet`, `MiniPix`, `MiniPixCtrl` and `pixet_grpc`. The default
+client is `SyncPixetGrpcClient`. Set `async_mode=True` for
+`AsyncPixetGrpcClient` and await its asynchronous methods.
+
+For `acquire_frames()` and `acquire_integral()`, the client saves results
+locally by default (`save_local=True`) and returns `result["rc"]`. Use
+`return_data=True` for the result dictionary and `save_local=False` to skip
+client-side file output.

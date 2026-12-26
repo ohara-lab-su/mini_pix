@@ -12,4 +12,4 @@
 
 **注意:** `acquire()` は同期呼び出しであり、測定終了まで戻らない。外部から停止する場合は別スレッドなどで `stop()` を呼ぶ設計が必要になる。実機での動作・割り込みの応答性は未検証。
 
-出典：添付 `pixet_ctrl.py` `acquire()`、`acquire_frames()`、`acquire_integral()`。
+出典：`pixet_ctrl.py` `acquire()`、`acquire_frames()`、`acquire_integral()`。

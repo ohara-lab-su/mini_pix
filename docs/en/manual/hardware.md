@@ -1,6 +1,6 @@
 # Device specifications and safety
 
-<a href="https://ohara-lab-su.github.io/mini_pix/jp/manual/hardware.html">日本語</a>
+<a href="https://ohara-lab-su.github.io/mini_pix/ja/manual/hardware.html">日本語</a>
 
 The actual detector targeted by this project is **MiniPIX-D08-W0313**. Its individual calibration report identifies the readout as MiniPIX (serial number 2746), a **Timepix** chip, a **500 µm silicon sensor**, and model **MNXTXS-XP5210520**. Do not confuse this unit with the commonly described 300 µm silicon variant.
 

@@ -19,4 +19,4 @@
 
 本コードの `set_bias()` は呼び出し先の戻り値を検査するが、測定後の実測バイアスや漏れ電流を読み戻す機能はない。PIXet SDKのAPI全体については、配布SDKに付属する資料を参照すること。
 
-出典：添付 `pixet_ctrl.py`、PIXet Pro User's Manual pp.8–9, 13。
+出典：`pixet_ctrl.py`、PIXet Pro User's Manual pp.8–9, 13。
