@@ -7,7 +7,14 @@
 [![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Documentation-222222?logo=githubpages&logoColor=white)](https://ohara-lab-su.github.io/mini_pix/en/)
 [![Ohara Lab](https://img.shields.io/badge/Ohara%20Lab-Home-4B5563?logo=homeassistant&logoColor=white)](https://ohara-lab-su.github.io/index.en.html)
 
-Python control and remote access documentation for the MiniPIX detector.
+`mini_pix` controls an ADVACAM MiniPIX detector through the PIXet Python API
+and returns the measured pixel values as image arrays. Run measurements on
+the detector PC or request them over gRPC and receive the images on another PC.
+
+Pass the number of exposures (`count`) and the duration of each exposure
+in seconds (`sec`) to `MiniPixCtrl.acquire()`. Use `frames` to examine changes
+between exposures. Use `integral` to retrieve one image integrated by PIXet
+over the acquisition.
 
 ```{toctree}
  :maxdepth: 2
