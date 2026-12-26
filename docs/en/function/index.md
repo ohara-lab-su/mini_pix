@@ -1,12 +1,12 @@
 # Python API overview and implementation status
 
-<a href="https://ohara-lab-su.github.io/mini_pix/en/function/index.html">English</a> | <a href="https://ohara-lab-su.github.io/mini_pix/jp/function/index.html">日本語</a>
+<a href="https://ohara-lab-su.github.io/mini_pix/en/function/index.html">English</a> | <a href="https://ohara-lab-su.github.io/mini_pix/ja/function/index.html">日本語</a>
 
-This page distinguishes APIs defined in the supplied `pixet_ctrl.py` from potential future extensions. The actual detector is **MiniPIX D08-W0313** (Timepix, 500 µm silicon sensor). Use the device-specific calibration certificate for calibration settings; generic MiniPIX datasheet values are not a substitute.
+The actual detector is **MiniPIX D08-W0313** (Timepix, 500 µm silicon sensor). Use the device-specific calibration certificate for calibration settings; generic MiniPIX datasheet values are not a substitute.
 
 ## Implemented: `MiniPixCtrl`
 
-The following methods are defined in the supplied `pixet_ctrl.py`. **Presence in source code does not imply exhaustive hardware testing.**
+The following methods are defined in `pixet_ctrl.py`. **Presence in source code does not imply exhaustive hardware testing.**
 
 | Purpose | Methods |
 | --- | --- |
@@ -20,16 +20,17 @@ The following methods are defined in the supplied `pixet_ctrl.py`. **Presence in
 
 A `logger` argument is required. `set_mode_all()` accepts `"Counting"`, `"Energy"`, or `"Time"`. `connect()` selects the first detected device and does not automatically verify that its serial number belongs to D08-W0313. For parameters, return values, and storage behavior, see the <a href="https://ohara-lab-su.github.io/mini_pix/en/manual/ctrl_api.html">control API manual</a> and <a href="https://ohara-lab-su.github.io/mini_pix/en/tutorials/python_api.html">Python API tutorial</a>.
 
-## Not implemented or not verified in supplied source
+## gRPC server and clients
 
-| Name | Status | Notes |
-| --- | --- | --- |
-| `SyncPixetGrpcClient` | Not verified in supplied source | Proposed synchronous gRPC client. |
-| `AsyncPixetGrpcClient` | Not verified in supplied source | Proposed asynchronous gRPC client. |
-| `pixet_grpc_server.py` | Not verified in supplied source | Proposed server component. |
-| DeviceProxy | Not verified in supplied source | Proposed client-side abstraction. |
+`pixet_grpc_server(grpc_host=..., grpc_port=...)` constructs `MiniPixCtrl`
+and connects to the detector by default (`auto_connect=True`). It passes the
+controller and `_MiniPixStream` to `create_grpc_server()` and listens on the
+configured address without TLS. The startup channel check only tests connectivity.
 
-These designs are retained for potential future implementation. **They must not be treated as verified importable APIs.**
+Importing `mini_pix.server_grpc` registers `mini_pix` with `register_device_proxy()`.
+Aliases are `pixet`, `MiniPix`, `MiniPixCtrl` and `pixet_grpc`. The default
+client is `SyncPixetGrpcClient`. Set `async_mode=True` for
+`AsyncPixetGrpcClient` and await its asynchronous methods.
 
 ## Generated API reference
 

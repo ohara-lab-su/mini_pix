@@ -1,6 +1,6 @@
 # Architecture
 
-<a href="https://ohara-lab-su.github.io/mini_pix/en/tutorials/architecture.html">English</a> | <a href="https://ohara-lab-su.github.io/mini_pix/jp/tutorials/architecture.html">日本語</a>
+<a href="https://ohara-lab-su.github.io/mini_pix/en/tutorials/architecture.html">English</a> | <a href="https://ohara-lab-su.github.io/mini_pix/ja/tutorials/architecture.html">日本語</a>
 
 ## 基本構成
 

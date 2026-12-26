@@ -1,6 +1,6 @@
 # Frequently asked questions
 
-<a href="https://ohara-lab-su.github.io/mini_pix/jp/manual/faq.html">日本語</a>
+<a href="https://ohara-lab-su.github.io/mini_pix/ja/manual/faq.html">日本語</a>
 
 ## Which detector is used?
 
@@ -26,4 +26,4 @@ Not necessarily. Verify the energy calibration and PIXet's data representation.
 
 No. It is a product maximum; dead time, storage, and SDK processing affect practical throughput.
 
-Sources: individual calibration certificate, product datasheet, supplied `pixet_ctrl.py`.
+Sources: individual calibration certificate, product datasheet, `pixet_ctrl.py`.

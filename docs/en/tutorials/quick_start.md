@@ -1,16 +1,16 @@
 # Quick start — Python control
 
-<a href="https://ohara-lab-su.github.io/mini_pix/en/tutorials/quick_start.html">English</a> | <a href="https://ohara-lab-su.github.io/mini_pix/jp/tutorials/quick_start.html">日本語</a>
+<a href="https://ohara-lab-su.github.io/mini_pix/en/tutorials/quick_start.html">English</a> | <a href="https://ohara-lab-su.github.io/mini_pix/ja/tutorials/quick_start.html">日本語</a>
 
 ## Scope and prerequisites
 
-This guide documents the **Python control layer** of `mini_pix`; it does not replace the detector manufacturer's manual. The actual detector is **MiniPIX D08-W0313** (Timepix, 500 µm silicon sensor, readout serial 2746). The reference sources are its individual calibration record and the supplied `pixet_ctrl.py`.
+This guide documents the **Python control layer** of `mini_pix`; it does not replace the detector manufacturer's manual. The actual detector is **MiniPIX D08-W0313** (Timepix, 500 µm silicon sensor, readout serial 2746). The reference sources are its individual calibration record and `pixet_ctrl.py`.
 
-The supplied code hard-codes the Windows PIXet API path `C:\opt\ese774\modules\API_PIXet_Pro_1.8.3_Windows_x86_64`. Installing PIXet Pro and setting up the `pypixet` Python SDK are separate concerns. The code also imports `h5py`, `numpy`, and `tifffile`. Confirm Python compatibility against the SDK distribution in use.
+The controller hard-codes the Windows PIXet API path `C:\opt\ese774\modules\API_PIXet_Pro_1.8.3_Windows_x86_64`. Installing PIXet Pro and setting up the `pypixet` Python SDK are separate concerns. The code also imports `h5py`, `numpy`, and `tifffile`. Confirm Python compatibility against the SDK distribution in use.
 
 ## Acquisition example
 
-This example uses only methods present in the supplied source. A `logger` is required. Mode and threshold are configured explicitly. **Bias is deliberately not set here**: the appropriate voltage depends on the experimental setup and safety procedure.
+This example uses only methods present in `MiniPixCtrl`. A `logger` is required. Mode and threshold are configured explicitly. **Bias is deliberately not set here**: the appropriate voltage depends on the experimental setup and safety procedure.
 
 ```python
 import logging

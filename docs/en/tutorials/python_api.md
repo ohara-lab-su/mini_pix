@@ -1,10 +1,10 @@
 # Python API — MiniPixCtrl
 
-<a href="https://ohara-lab-su.github.io/mini_pix/en/tutorials/python_api.html">English</a> | <a href="https://ohara-lab-su.github.io/mini_pix/jp/tutorials/python_api.html">日本語</a>
+<a href="https://ohara-lab-su.github.io/mini_pix/en/tutorials/python_api.html">English</a> | <a href="https://ohara-lab-su.github.io/mini_pix/ja/tutorials/python_api.html">日本語</a>
 
 ## Initialization and connection
 
-`MiniPixCtrl(logger, log_level=None)` **requires** a logger; `None` raises `ValueError`. `log_level` is stored but is not used to configure the logger in the supplied implementation. `connect() -> bool` calls `pypixet.start()` and selects `pixet.devices()[0]`. It returns `False` for an empty device list or `FileDevice 0`. Device information is logged, but **no serial-number filtering is performed**.
+`MiniPixCtrl(logger, log_level=None)` **requires** a logger; `None` raises `ValueError`. `log_level` is stored but is not used to configure the logger in the controller. `connect() -> bool` calls `pypixet.start()` and selects `pixet.devices()[0]`. It returns `False` for an empty device list or `FileDevice 0`. Device information is logged, but **no serial-number filtering is performed**.
 
 `disconnect()` attempts to stop an active acquisition and shuts down PIXet. `connect()` does not automatically configure mode, bias, or threshold.
 
@@ -55,6 +55,6 @@ Save formats are `NONE`, `TIFF`, `HDF5`, and `PIXET_NATIVE` (case-normalized); `
 
 Invalid save formats or missing save paths raise `ValueError`; an unconnected device raises `RuntimeError`; SDK acquisition failures normally raise `RuntimeError`. Callback exceptions may propagate.
 
-Source: supplied `pixet_ctrl.py` (unchanged).
+Source: `pixet_ctrl.py`.
 
 For result data structures and timing, see [Measurement result data](../manual/frame_data.md).

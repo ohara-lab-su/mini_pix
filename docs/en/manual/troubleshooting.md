@@ -1,6 +1,6 @@
 # Troubleshooting
 
-<a href="https://ohara-lab-su.github.io/mini_pix/jp/manual/troubleshooting.html">日本語</a>
+<a href="https://ohara-lab-su.github.io/mini_pix/ja/manual/troubleshooting.html">日本語</a>
 
 ## Cannot connect
 
@@ -22,4 +22,4 @@ Inspect `state()` and its error string. Check TIFF/HDF5 output permissions, free
 
 Check the Counting, Energy/ToT, or Time/ToA mode, threshold, and calibration. Do not treat uncalibrated ToT as energy.
 
-Sources: supplied `pixet_ctrl.py`, MiniPIX Datasheet, PIXet Pro User's Manual.
+Sources: `pixet_ctrl.py`, MiniPIX Datasheet, PIXet Pro User's Manual.

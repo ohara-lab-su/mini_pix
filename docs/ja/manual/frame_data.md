@@ -1,6 +1,6 @@
 # 測定結果のデータ構造と取得タイミング
 
-<a href="https://ohara-lab-su.github.io/mini_pix/en/manual/frame_data.html">English</a> | <a href="https://ohara-lab-su.github.io/mini_pix/jp/manual/frame_data.html">日本語</a>
+<a href="https://ohara-lab-su.github.io/mini_pix/en/manual/frame_data.html">English</a> | <a href="https://ohara-lab-su.github.io/mini_pix/ja/manual/frame_data.html">日本語</a>
 
 このページは `MiniPixCtrl` が返す **Pythonデータ**の仕様を説明する。検出器の校正方法やPIXet Pro画面操作の説明ではない。根拠は現行 `pixet_ctrl.py` の `_frame_to_dict()`、`_store_frame()`、`acquire()`、`get_acq_frames()` である。
 

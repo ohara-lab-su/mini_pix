@@ -1,6 +1,6 @@
 # Image data and file formats
 
-<a href="https://ohara-lab-su.github.io/mini_pix/jp/manual/image.html">日本語</a>
+<a href="https://ohara-lab-su.github.io/mini_pix/ja/manual/image.html">日本語</a>
 
 `_frame_to_dict()` copies PIXet `data()` into a NumPy array and reshapes it to `(height, width)`. Each frame dictionary includes `name`, `width`, `height`, `data`, `minimum`, `maximum`, `nonzero`, and `subframes`. Available subframes are read separately into `subframes`.
 
@@ -8,4 +8,4 @@ Supported save formats are `None`, `TIFF`, `HDF5`, and `PIXET_NATIVE`. TIFF writ
 
 **Interpreting values:** Counting pixels represent threshold-crossing events; ToT/Energy values relate to time over threshold; Time/ToA values relate to arrival time. **Do not interpret raw ToT pixel values as keV without the relevant per-device calibration.** Integral frames must also be interpreted in the context of the configured mode and calibration.
 
-Sources: supplied `pixet_ctrl.py`; MiniPIX Datasheet p. 5; PIXet Pro User's Manual pp. 8–9.
+Sources: `pixet_ctrl.py`; MiniPIX Datasheet p. 5; PIXet Pro User's Manual pp. 8–9.

@@ -1,8 +1,8 @@
 # MiniPixCtrl public API
 
-<a href="https://ohara-lab-su.github.io/mini_pix/jp/manual/ctrl_api.html">日本語</a>
+<a href="https://ohara-lab-su.github.io/mini_pix/ja/manual/ctrl_api.html">日本語</a>
 
-This page documents the actual supplied **`pixet_ctrl.py` implementation**. `MiniPixCtrl` requires a `logger`. The public methods and defaults are:
+This page documents the **`pixet_ctrl.py` implementation**. `MiniPixCtrl` requires a `logger`. The public methods and defaults are:
 
 ```text
 MiniPixCtrl(logger, log_level=None)
@@ -33,6 +33,6 @@ state() -> dict
 
 Types are abbreviated for readability; consult the generated API reference for complete signatures. Local frame history and PIXet's internal acquisition-frame count are distinct interfaces. `get_frame(index)` accesses local history, whereas `get_acq_frames(idx)` reads the SDK acquisition data.
 
-This page **does not specify a gRPC public API**. Source: supplied `pixet_ctrl.py`.
+This page **does not specify a gRPC public API**. Source: `pixet_ctrl.py`.
 
 For return values, NumPy arrays, SDK history, and callback timing, see [Measurement result data](frame_data.md).

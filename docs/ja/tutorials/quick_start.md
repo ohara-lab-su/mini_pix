@@ -1,6 +1,6 @@
 # クイックスタート — Python制御
 
-<a href="https://ohara-lab-su.github.io/mini_pix/en/tutorials/quick_start.html">English</a> | <a href="https://ohara-lab-su.github.io/mini_pix/jp/tutorials/quick_start.html">日本語</a>
+<a href="https://ohara-lab-su.github.io/mini_pix/en/tutorials/quick_start.html">English</a> | <a href="https://ohara-lab-su.github.io/mini_pix/ja/tutorials/quick_start.html">日本語</a>
 
 ## 対象と前提
 
@@ -10,7 +10,7 @@
 
 ## 測定例
 
-以下は添付ソースの公開APIだけを使用する例です。`logger` は必須です。測定モードとしきい値は明示的に設定します。**バイアス電圧は測定環境と安全手順に依存するため、例では自動設定しません。**
+この例では `MiniPixCtrl` を直接使います。`logger` は必須です。測定モードとしきい値は明示的に設定します。**バイアス電圧は測定環境と安全手順に依存するため、例では自動設定しません。**
 
 ```python
 import logging

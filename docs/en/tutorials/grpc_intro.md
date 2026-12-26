@@ -1,17 +1,15 @@
 # gRPC integration: design and implementation status
 
-<a href="https://ohara-lab-su.github.io/mini_pix/en/tutorials/grpc_intro.html">English</a> | <a href="https://ohara-lab-su.github.io/mini_pix/jp/tutorials/grpc_intro.html">日本語</a>
+<a href="https://ohara-lab-su.github.io/mini_pix/en/tutorials/grpc_intro.html">English</a> | <a href="https://ohara-lab-su.github.io/mini_pix/ja/tutorials/grpc_intro.html">日本語</a>
 
-## Intended use
+## Connection path
 
-The design places `MiniPixCtrl` on the detector-connected computer with PIXet installed and allows applications on other computers to control it. The separation between local hardware access and network transport remains a valid design goal.
+`MiniPixCtrl` controls PIXet on the detector computer. A client from
+`mini_pix.server_grpc` calls that controller from a remote computer.
 
 ```text
-Application → DeviceProxy (proposed; unverified)
-            → gRPC client (unverified)
-            → gRPC server (unverified)
-            → MiniPixCtrl (verified in pixet_ctrl.py)
-            → pypixet / PIXet → MiniPIX D08-W0313
+Application → DeviceProxy → gRPC client → gRPC server
+            → MiniPixCtrl → pypixet / PIXet → MiniPIX D08-W0313
 ```
 
 ## Verified local usage
@@ -34,13 +32,26 @@ finally:
 
 This is a **local API example**, not a runnable gRPC client example. Set threshold and bias according to the experiment and detector calibration.
 
-## Future extensions
+## Read status remotely
 
-The earlier design names `SyncPixetGrpcClient`, `AsyncPixetGrpcClient`, `pixet_grpc_server.py`, and DeviceProxy. These remain documented as design candidates; their implementation cannot be established from the supplied file. Avoid inventing import paths or endpoints. Frame serialization, concurrent access, and abort semantics require separate transport-level specifications.
+Read the server state using the `mini_pix.yaml` settings from `example/measure_simple.py`.
 
-## Transparent gRPC frame and API mapping
+```python
+from mini_pix.config import Config
+from mini_pix.server_grpc import DeviceProxy
 
-`grpc_frame` is a transparent transport frame for local control; it **does not add detector-control operations**. Remote control is therefore bounded by the operations implemented by the local controller on the server. Whether RPC/client names and signatures exactly match local methods requires the corresponding source code.
+config = Config("mini_pix.yaml")
+client = DeviceProxy(
+    "mini_pix",
+    server_ip=config.SERVER_IP,
+    server_port=config.SERVER_PORT,
+    set_timeout_sec=config.TIMEOUT,
+    async_mode=False,
+)
+print(client.state())
+```
 
-
-Do not interpret older RPC names as independent control features. If an operation is absent from local control, the transparent gRPC frame cannot supply it. Transport implementation and exposed RPC names cannot be verified from `pixet_ctrl.py` alone.
+For `acquire_frames()` and `acquire_integral()`, the client saves results
+locally by default (`save_local=True`) and returns `result["rc"]`. Use
+`return_data=True` for the result dictionary and `save_local=False` to skip
+client-side file output.

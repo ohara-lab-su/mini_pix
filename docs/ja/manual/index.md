@@ -1,6 +1,6 @@
 # マニュアル
 
-<a href="https://ohara-lab-su.github.io/mini_pix/en/manual/index.html">English</a> | <a href="https://ohara-lab-su.github.io/mini_pix/jp/manual/index.html">日本語</a>
+<a href="https://ohara-lab-su.github.io/mini_pix/en/manual/index.html">English</a> | <a href="https://ohara-lab-su.github.io/mini_pix/ja/manual/index.html">日本語</a>
 
 ```{toctree}
 :maxdepth: 2

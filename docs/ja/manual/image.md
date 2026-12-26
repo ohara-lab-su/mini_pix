@@ -8,4 +8,4 @@
 
 **データの解釈:** Countingの画素値はしきい値超過イベントの計数、ToT/Energyはしきい値を超えた信号の時間幅に関係する量、Time/ToAは到来時刻に関係する量である。**ToTの画素値を、個別校正なしでkeVと同一視してはならない。** 積算画像も同様に、モードと校正条件を記録して解釈する。
 
-出典：添付 `pixet_ctrl.py`、MiniPIX Datasheet p.5、PIXet Pro User's Manual pp.8–9。
+出典：`pixet_ctrl.py`、MiniPIX Datasheet p.5、PIXet Pro User's Manual pp.8–9。

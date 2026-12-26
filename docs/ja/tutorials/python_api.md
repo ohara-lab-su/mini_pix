@@ -1,10 +1,10 @@
 # Python API — MiniPixCtrl
 
-<a href="https://ohara-lab-su.github.io/mini_pix/en/tutorials/python_api.html">English</a> | <a href="https://ohara-lab-su.github.io/mini_pix/jp/tutorials/python_api.html">日本語</a>
+<a href="https://ohara-lab-su.github.io/mini_pix/en/tutorials/python_api.html">English</a> | <a href="https://ohara-lab-su.github.io/mini_pix/ja/tutorials/python_api.html">日本語</a>
 
 ## 初期化と接続
 
-`MiniPixCtrl(logger, log_level=None)` の `logger` は必須であり、`None` を渡すと `ValueError` になります。`log_level` は保持されますが、添付コードではロガーのレベル設定処理には使用されません。`connect() -> bool` は `pypixet.start()` 後、`pixet.devices()[0]` を使用します。デバイスなし・`FileDevice 0` では `False` を返します。デバイス情報をログに出力しますが、**特定シリアル番号による選別はしません**。
+`MiniPixCtrl(logger, log_level=None)` の `logger` は必須であり、`None` を渡すと `ValueError` になります。`log_level` は保持されますが、制御クラスではロガーのレベル設定処理には使用されません。`connect() -> bool` は `pypixet.start()` 後、`pixet.devices()[0]` を使用します。デバイスなし・`FileDevice 0` では `False` を返します。デバイス情報をログに出力しますが、**特定シリアル番号による選別はしません**。
 
 `disconnect()` は動作中なら停止を試み、PIXetの終了処理を実行します。`connect()` は測定モード・バイアス・しきい値を自動設定しません。
 
@@ -55,6 +55,6 @@ acquire_integral(count, sec, callback=None, save_format=None, save_path=None)
 
 `save_path` 欠落や未対応形式では `ValueError`、未接続では `RuntimeError`、SDK測定失敗時は通常 `RuntimeError` が発生します。`callback` 内の例外も伝播する可能性があります。
 
-出典: 添付 `pixet_ctrl.py`（コードは変更していません）。
+出典: `pixet_ctrl.py`。
 
 測定結果の詳細は [データ構造と取得タイミング](../manual/frame_data.md) を参照。

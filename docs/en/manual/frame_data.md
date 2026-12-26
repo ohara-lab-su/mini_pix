@@ -1,6 +1,6 @@
 # Measurement results: data structure and acquisition timing
 
-<a href="https://ohara-lab-su.github.io/mini_pix/jp/manual/frame_data.html">日本語</a> | <a href="https://ohara-lab-su.github.io/mini_pix/en/manual/frame_data.html">English</a>
+<a href="https://ohara-lab-su.github.io/mini_pix/ja/manual/frame_data.html">日本語</a> | <a href="https://ohara-lab-su.github.io/mini_pix/en/manual/frame_data.html">English</a>
 
 This page specifies the **Python data** returned by `MiniPixCtrl`, rather than the detector calibration procedure or PIXet Pro user interface. It is based on `_frame_to_dict()`, `_store_frame()`, `acquire()`, and `get_acq_frames()` in the current `pixet_ctrl.py`.
 

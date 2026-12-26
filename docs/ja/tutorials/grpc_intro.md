@@ -1,17 +1,15 @@
 # gRPC連携の設計と実装状況
 
-<a href="https://ohara-lab-su.github.io/mini_pix/en/tutorials/grpc_intro.html">English</a> | <a href="https://ohara-lab-su.github.io/mini_pix/jp/tutorials/grpc_intro.html">日本語</a>
+<a href="https://ohara-lab-su.github.io/mini_pix/en/tutorials/grpc_intro.html">English</a> | <a href="https://ohara-lab-su.github.io/mini_pix/ja/tutorials/grpc_intro.html">日本語</a>
 
-## 利用目的
+## 通信経路
 
-PIXet SDKを導入した検出器接続PCで `MiniPixCtrl` を動かし、別PCから制御する構成を想定する。ローカル制御とネットワーク公開を分離する設計は維持する。
+`MiniPixCtrl` は検出器を接続したPC上でPIXetを操作します。
+別のPCから利用する場合は、`mini_pix.server_grpc` のクライアントを通して同じ制御クラスを呼び出します。
 
 ```text
-Application → DeviceProxy（構想・実装未確認）
-            → gRPC client（実装未確認）
-            → gRPC server（実装未確認）
-            → MiniPixCtrl（pixet_ctrl.pyで確認済み）
-            → pypixet / PIXet → MiniPIX D08-W0313
+Application → DeviceProxy → gRPC client → gRPC server
+            → MiniPixCtrl → pypixet / PIXet → MiniPIX D08-W0313
 ```
 
 ## ローカルで確認できる使用法
@@ -34,12 +32,25 @@ finally:
 
 上記は**ローカルAPIの使用例**であり、gRPCクライアントの実行例ではない。しきい値・バイアスは実験条件と校正に応じて設定する。
 
-## 将来の拡張
+## リモートから状態を取得する
 
-`SyncPixetGrpcClient` / `AsyncPixetGrpcClient`、`pixet_grpc_server.py`、DeviceProxyを利用する構成は従来の設計案として保持する。添付ソースだけでは実装の有無が確定しないため、import例や接続先を捏造しない。通信時の画像シリアライズ、同時操作の排他、停止要求の取り扱いは別途定義する。
+`example/measure_simple.py` と同じ `mini_pix.yaml` を使って、サーバーの状態を読みます。
 
-## gRPCの透過性とローカルAPI
+```python
+from mini_pix.config import Config
+from mini_pix.server_grpc import DeviceProxy
 
-`grpc_frame` はローカル制御APIを透過的に呼び出すための通信基盤であり、**検出器制御機能を独自に追加しません**。したがって、リモートから実行可能な検出器操作は、サーバー側のローカル制御クラスに実装された操作に限られます。RPCの公開名や引数がローカルメソッドと一致するかは、対応するクライアント・サーバーのソースコードによる確認が必要です。
+config = Config("mini_pix.yaml")
+client = DeviceProxy(
+    "mini_pix",
+    server_ip=config.SERVER_IP,
+    server_port=config.SERVER_PORT,
+    set_timeout_sec=config.TIMEOUT,
+    async_mode=False,
+)
+print(client.state())
+```
 
-現行の正式なAPIは `pixet_ctrl.py` の `MiniPixCtrl` を基準とします。ローカル制御に存在しない機能を、gRPCだけで提供できるものとして記述しません。通信層の実装状況についても、`pixet_ctrl.py` だけでは断定しません。
+`acquire_frames()` と `acquire_integral()` は、クライアント側で既定の `save_local=True` なら結果を保存します。
+戻り値は既定では `result["rc"]` です。結果の辞書を受け取るには `return_data=True`、
+クライアントで保存しない場合は `save_local=False` を指定します。

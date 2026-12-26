@@ -1,6 +1,6 @@
 # MiniPIX / PIXet Control Documentation
 
-<a href="https://ohara-lab-su.github.io/mini_pix/en/tutorials/index.html">English</a> | <a href="https://ohara-lab-su.github.io/mini_pix/jp/tutorials/index.html">日本語</a>
+<a href="https://ohara-lab-su.github.io/mini_pix/en/tutorials/index.html">English</a> | <a href="https://ohara-lab-su.github.io/mini_pix/ja/tutorials/index.html">日本語</a>
 
 This documentation describes the MiniPIX control API based on `MiniPixCtrl` in `pixet_ctrl.py`.
 
@@ -26,4 +26,4 @@ The current implementation covers:
 - Acquiring ordinary frames through `doSimpleAcquisition()`.
 - Converting frames retained in PIXet's internal memory into Python dictionaries.
 
-Methods that have not yet been implemented are identified in the API documentation.
+The API overview distinguishes local operations from client-side result handling.
