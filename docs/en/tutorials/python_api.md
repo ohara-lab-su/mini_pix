@@ -28,7 +28,7 @@ acquire_frames(count, sec, callback=None, save_format=None, save_path=None)
 acquire_integral(count, sec, callback=None, save_format=None, save_path=None)
 ```
 
-`count` is the acquisition count passed to the SDK; `sec` is the exposure duration per acquisition. Only `frames` and `integral` are accepted. Calls are synchronous. For Frames, a completion event is used when a callback, TIFF, or HDF5 output is requested; otherwise frames are read after acquisition. Integral uses PIXet's `doSimpleIntegralAcquisition()` and **does not sum frames in Python**. Its `frame_count` is the number of stored integrated images, not necessarily the requested count.
+`count` is the acquisition count passed to the SDK; `sec` is the exposure duration per acquisition. Only `frames` and `integral` are accepted. Calls are synchronous. For Frames, a completion event is used when a callback, TIFF, or HDF5 output is requested; otherwise frames are read after acquisition. Integral uses PIXet's `doSimpleIntegralAcquisition()` and **does not sum frames in Python**. Its `frame_count` is the number of stored integrated images, which may differ from the measurement count in `state()["requested_count"]`.
 
 The return dictionary includes `rc`, `acquisition_type`, `frame_count`, `frames`, and `saved_file`. Each frame has `name`, `width`, `height`, `data` (a NumPy array), `minimum`, `maximum`, `nonzero`, and `subframes`. `data` is **not** a JSON-ready list.
 
