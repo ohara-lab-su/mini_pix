@@ -9,7 +9,9 @@
 
 ## v0.1.12 (2026-12-31)
 
-- Reverted the v0.1.11 changes to gRPC client stub generation. Detection
+- Because numerous critical bugs were found in the changes made over the preceding
+  24 hours, this release reverts
+  the v0.1.11 changes to gRPC client stub generation. Detection
   of imports and existing declarations now uses the v0.1.10 implementation.
   <!-- modified by K.NAKADA (kengo.nakada@gmail.com,kengo.nakada@mat.shimane-u.ac.jp) -->
 

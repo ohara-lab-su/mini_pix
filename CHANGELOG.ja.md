@@ -9,7 +9,8 @@
 
 ## v0.1.12 (2026-12-31)
 
-- v0.1.11 の変更を取り消し、gRPC クライアントの型スタブ生成で使う import と
+- 直前の24時間に行った一連の修正に致命的な不具合が多数見つかったため、
+  v0.1.11 の変更を取り消し、gRPC クライアントの型スタブ生成で使う import と
   既存の宣言の検出処理を v0.1.10 の実装に戻した。
   <!-- modified by K.NAKADA (kengo.nakada@gmail.com,kengo.nakada@mat.shimane-u.ac.jp) -->
 
