@@ -51,9 +51,8 @@ def _write_lines(filename, lines):
 
 def _ensure_import(lines, import_line):
     """import_line を最初の class 定義より前に一度だけ挿入する。"""
-    for line in lines:
-        if line.strip() == import_line.strip():
-            return lines
+    if any(line.strip() == import_line.strip() for line in lines):
+        return lines
 
     out = []
     inserted = False
@@ -169,9 +168,7 @@ def _ensure_class_members(lines, class_name, member_lines):
 
     start, end = _find_class_block(lines, class_name)
     class_lines = lines[start:end]
-    existing_keys = set()
-    for line in class_lines:
-        existing_keys.add(_member_signature_key(line))
+    existing_keys = set(_member_signature_key(line) for line in class_lines)
 
     missing = []
     for line in member_lines:
