@@ -12,6 +12,9 @@
 - 直前の24時間に行った一連の修正に致命的な不具合が多数見つかったため、
   v0.1.11 の変更を取り消し、gRPC クライアントの型スタブ生成で使う import と
   既存の宣言の検出処理を v0.1.10 の実装に戻した。
+  [v0.1.11 の変更](https://github.com/ohara-lab-su/mini_pix/pull/35)を取り込む直前の `main` と、
+  [復元版 v0.1.12](https://github.com/ohara-lab-su/mini_pix/pull/36) の差は、
+  `pyproject.toml` の版番号と変更履歴に限られる。v0.1.11 のタグも残した。
   <!-- modified by K.NAKADA (kengo.nakada@gmail.com,kengo.nakada@mat.shimane-u.ac.jp) -->
 
 ## v0.1.11 (2026-12-31)
